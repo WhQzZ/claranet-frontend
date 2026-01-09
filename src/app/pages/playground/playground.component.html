@@ -1,0 +1,93 @@
+<div class="chat-container">
+    <div class="messages" #scrollContainer>
+        @if (!currentConversation() || currentConversation()!.messages.length === 0) {
+            <div class="no-msg">
+                <div class="logo">
+                    <img src="./logo.svg" alt="Clovis" />
+                </div>
+                <h2>How can I help you today?</h2>
+            </div>
+        }
+
+        @if (currentConversation()) {
+            @for (msg of currentConversation()!.messages; track $index) {
+                <div class="message" [class.user]="msg.role === 'user'" [class.assistant]="msg.role === 'assistant'">
+                    @if (msg.role === "assistant") {
+                        <div class="avatar">
+                            <img src="./logo.svg" alt="Clovis" />
+                        </div>
+                    }
+                    <div class="content">
+                        @if (msg.role === "assistant") {
+                            <div class="ai-infos">
+                                Clovis
+                                @if (msg.usage && msg.latency) {
+                                    <span>({{ msg.usage.total_tokens }} tokens)</span> - <span class="text-success">{{ msg.latency }}ms</span>
+                                }
+                            </div>
+                        }
+                        <div class="text">{{ msg.content }}</div>
+                    </div>
+                </div>
+            }
+
+            @if (loading()) {
+                <div class="message assistant">
+                    <div class="avatar">AI</div>
+                    <div class="content">
+                        <div class="ai-infos">Clovis</div>
+                        <div class="loader"></div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+
+    <div class="prompt">
+        <div class="prompt-area">
+            <form [formGroup]="form" (ngSubmit)="submit()">
+                <div class="input-wrapper">
+                    <textarea formControlName="prompt" placeholder="Ask something..." (keydown.enter)="$event.preventDefault(); submit()" rows="1"> </textarea>
+
+                    <button type="submit" [disabled]="form.invalid || loading()">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </form>
+            <div class="name dropdown" appDropdown #dropdown="appDropdown">
+                <button type="button" class="dropdown-toggle settings" appDropdownToggle>
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+                <ul class="dropdown-menu action-menu" *appDropdownMenu="null; position: 'top'; padding: 20">
+                    <li class="dropdown-item">
+                        <div class="item">
+                            <label for="temperature"
+                                >Temp: <b>{{ temperature() }}</b></label
+                            >
+                            <i class="fa-solid fa-temperature-half"></i>
+                        </div>
+                        <input type="range" id="temperature" name="temperature" min="0" max="1" step="0.1" [value]="temperature()" (input)="temperature.set(+$any($event.target).value)" />
+                    </li>
+                    <li class="dropdown-item">
+                        <div class="item">
+                            <label for="maxTokens">Max tokens</label>
+                            <i class="fa-solid fa-coins"></i>
+                        </div>
+                        <input type="number" id="maxTokens" name="maxTokens" min="1" max="4096" step="1" [value]="maxTokens()" (input)="maxTokens.set(+$any($event.target).value)" />
+                    </li>
+                    <li class="dropdown-item">
+                        <div class="item">
+                            <label for="format">Format</label>
+                            <i class="fa-solid fa-coins"></i>
+                        </div>
+                        <select name="format" id="format" [value]="responseFormat()" (change)="onChange($event)">
+                            <option value="text">Text</option>
+                            <option value="json">JSON</option>
+                        </select>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="disclaimer">AI can make mistakes. But Clovis never does!</div>
+    </div>
+</div>

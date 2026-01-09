@@ -1,0 +1,5 @@
+{
+    "parser": "angular",
+    "printWidth": 260,
+    "tabWidth": 4
+}

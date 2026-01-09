@@ -1,0 +1,134 @@
+.sidebar-container {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--sidebar-color);
+    color: var(--white-color);
+    padding: 1rem;
+    box-sizing: border-box;
+    width: 260px;
+    border-right: 1px solid var(--border-color);
+
+    &.show {
+        display: flex;
+    }
+
+    &.mobile {
+        width: 80%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 9999;
+    }
+
+    .sidebar-header {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        margin-bottom: 1rem;
+
+        .new-chat {
+            flex: 1;
+        }
+    }
+
+    .conversations-list {
+        flex: 1;
+        overflow-y: auto;
+
+        .conversation-group {
+            margin-bottom: 1rem;
+
+            .group-title {
+                display: block;
+                padding: 0.5rem 0.75rem;
+                font-size: 0.75rem;
+                color: var(--gray-dark-color);
+                font-weight: 500;
+            }
+
+            .conversation-item {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0.75rem;
+                border-radius: 0.375rem;
+                cursor: pointer;
+                transition: background-color 0.2s;
+                color: var(--white-color);
+                font-size: 0.875rem;
+                margin-bottom: 0.25rem;
+                position: relative;
+
+                &:hover {
+                    background-color: rgba(110, 98, 229, 0.8);
+
+                    .delete-btn {
+                        opacity: 1;
+                        pointer-events: auto;
+                    }
+                }
+
+                &.active {
+                    background-color: rgba(110, 98, 229, 0.4);
+                }
+
+                .chat-title {
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    flex: 1;
+                    margin-right: 2rem;
+                }
+
+                .delete-btn {
+                    position: absolute;
+                    right: 0.5rem;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    opacity: 0;
+                    pointer-events: none;
+                    background: none;
+                    border: none;
+                    color: var(--border-color);
+                    cursor: pointer;
+                    font-size: 0.8125rem;
+                    padding: 0.25rem;
+                    transition:
+                        opacity 0.2s,
+                        color 0.2s;
+
+                    &:hover {
+                        color: var(--white-color);
+                    }
+                }
+            }
+        }
+    }
+
+    .user-profile {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem;
+
+        .avatar {
+            width: 2rem;
+            height: 2rem;
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        .username {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+    }
+}

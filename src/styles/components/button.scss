@@ -1,0 +1,137 @@
+// Classic button
+.btn {
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    border: 1px solid transparent;
+    border-radius: 0.25rem;
+    opacity: 1;
+    background-color: transparent;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+
+    &:hover {
+        opacity: 0.8;
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: default;
+    }
+
+    &.btn-primary {
+        background-color: var(--primary-color);
+        color: var(--white-color);
+    }
+
+    &.btn-secondary {
+        background-color: var(--secondary-color);
+        color: var(--white-color);
+    }
+
+    &.btn-success {
+        background-color: var(--success-color);
+        color: var(--white-color);
+    }
+
+    &.btn-info {
+        background-color: var(--info-color);
+        color: var(--white-color);
+    }
+
+    &.btn-danger {
+        background-color: var(--danger-color);
+        color: var(--white-color);
+    }
+
+    &.btn-warning {
+        background-color: var(--warning-color);
+        color: var(--white-color);
+    }
+
+    &.btn-link {
+        background-color: transparent;
+        color: var(--white-color);
+
+        &:hover:not(:disabled) {
+            color: var(--primary-color);
+        }
+    }
+
+    &.btn-outline-primary {
+        border-color: var(--primary-color);
+        color: var(--primary-color);
+
+        &:hover:not(:disabled) {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+        }
+    }
+
+    &.btn-outline-secondary {
+        border-color: var(--secondary-color);
+        color: var(--secondary-color);
+
+        &:hover:not(:disabled) {
+            background-color: var(--secondary-color);
+            color: var(--white-color);
+        }
+    }
+
+    &.btn-outline-success {
+        border-color: var(--success-color);
+        color: var(--success-color);
+
+        &:hover:not(:disabled) {
+            background-color: var(--success-color);
+            color: var(--white-color);
+        }
+    }
+
+    &.btn-outline-info {
+        border-color: var(--info-color);
+        color: var(--info-color);
+
+        &:hover:not(:disabled) {
+            background-color: var(--info-color);
+            color: var(--white-color);
+        }
+    }
+
+    &.btn-outline-danger {
+        border-color: var(--danger-color);
+        color: var(--danger-color);
+
+        &:hover:not(:disabled) {
+            background-color: var(--danger-color);
+            color: var(--white-color);
+        }
+    }
+
+    &.btn-outline-warning {
+        border-color: var(--warning-color);
+        color: var(--warning-color);
+
+        &:hover:not(:disabled) {
+            background-color: var(--warning-color);
+            color: var(--white-color);
+        }
+    }
+
+    i.left-icon {
+        margin-right: 0.5rem;
+    }
+
+    i.right-icon {
+        margin-left: 0.5rem;
+    }
+}
+
+// Sizes
+.btn-sm {
+    padding: 0.25rem;
+    font-size: 0.875rem;
+}

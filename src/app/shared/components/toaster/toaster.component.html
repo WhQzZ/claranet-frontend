@@ -1,0 +1,48 @@
+@if (toast) {
+    <div class="toaster" [ngClass]="toast.type" #toaster>
+        <div class="toaster-header">
+            @switch (toast.type) {
+                @case ("success") {
+                    <i class="status-icon fa-regular fa-circle-check"></i>
+                }
+                @case ("error") {
+                    <i class="status-icon fa-regular fa-circle-xmark"></i>
+                }
+                @case ("warning") {
+                    <i class="status-icon fa-solid fa-triangle-exclamation"></i>
+                }
+                @case ("info") {
+                    <i class="status-icon fa-solid fa-circle-info"></i>
+                }
+                @default {
+                    <i class="status-icon fa-regular fa-circle-check"></i>
+                }
+            }
+            <span class="title">{{ toast.title }}</span>
+            <div class="action-icon">
+                @if (toast.message) {
+                    <span class="chevron" [class.open]="isOpen" (click)="toggle()">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </span>
+                }
+                <span (click)="close()">
+                    <i class="close fa-solid fa-xmark"></i>
+                </span>
+            </div>
+        </div>
+        @if (toast.message) {
+            <div class="toaster-body" #toasterContent>
+                <div class="toaster-content">{{ toast.message }}</div>
+            </div>
+        }
+        <div class="toaster-footer" #toasterFooter>
+            <p>
+                This message will be closed in
+                <span class="time-number">{{ timeLeft }}</span>
+                seconds.
+                <span class="stop" (click)="stopTimer()"> Click to stop. </span>
+            </p>
+            <div class="timer" [style.width.%]="progress"></div>
+        </div>
+    </div>
+}

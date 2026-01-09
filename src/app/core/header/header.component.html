@@ -1,0 +1,14 @@
+<div class="header">
+    <div class="header-container">
+        @if (device.isMobile()) {
+            <button class="menu-toggle" (click)="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        }
+        @if (!device.isMobile()) {
+            <h3>ClovisLLM</h3>
+        }
+        <p>Technical test CLARANET - CLOVIS AI (Clément Lamarche)</p>
+        <app-theme-toggle></app-theme-toggle>
+    </div>
+</div>
